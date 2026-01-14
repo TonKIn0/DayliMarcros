@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MacroTracker Pro</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+    </div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <div class="header-top">
+                <div class="header-left">
+                    <button id="menu-btn" class="icon-btn" title="Menu"><i class="fa-solid fa-bars"></i></button>
+                    <h1>Daily<span class="highlight">Macros</span></h1>
+                </div>
+                <div class="header-controls">
+                    <button id="theme-toggle" class="icon-btn" title="Toggle Theme"><i
+                            class="fa-solid fa-moon"></i></button>
+                    <button id="settings-toggle" class="icon-btn" title="Settings"><i
+                            class="fa-solid fa-gear"></i></button>
+                </div>
+            </div>
+            <p class="subtitle">Track your goals, shape your future.</p>
+        </header>
+
+        <!-- Sidebar Menu -->
+        <div id="sidebar" class="sidebar hidden">
+            <div class="sidebar-content glass-card">
+                <button id="close-sidebar" class="close-sidebar-btn"><i class="fa-solid fa-xmark"></i></button>
+                <nav class="sidebar-nav">
+                    <button class="nav-btn active" data-target="tracker-section">
+                        <i class="fa-solid fa-chart-pie"></i> Tracker
+                    </button>
+                    <button class="nav-btn" data-target="kfa-section">
+                        <i class="fa-solid fa-calculator"></i> KFA Rechner
+                    </button>
+                </nav>
+            </div>
+            <div class="sidebar-overlay" id="sidebar-overlay"></div>
+        </div>
+
+        <!-- TRACKER SECTION -->
+        <div id="tracker-section" class="content-section active">
+            <!-- Rollover Banner -->
+            <div id="rollover-banner" class="glass-card rollover-banner" style="display: none;">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>Rollover von gestern: <strong id="rollover-value">0</strong> Kcal</span>
+            </div>
+
+            <!-- Stats Overview Card -->
+            <section class="glass-card stats-overview">
+                <div class="stat-item">
+                    <div class="icon-box kcal"><i class="fa-solid fa-fire"></i></div>
+                    <div class="stat-info">
+                        <span class="label">Kcal</span>
+                        <span class="value"><span id="total-kcal">0</span> / <span id="target-kcal">--</span></span>
+                        <div class="progress-bar">
+                            <div class="progress-fill kcal-fill" id="progress-kcal"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="icon-box protein"><i class="fa-solid fa-drumstick-bite"></i></div>
+                    <div class="stat-info">
+                        <span class="label">Protein</span>
+                        <span class="value"><span id="total-protein">0</span> / <span
+                                id="target-protein">--</span>g</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill protein-fill" id="progress-protein"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="icon-box fats"><i class="fa-solid fa-droplet"></i></div>
+                    <div class="stat-info">
+                        <span class="label">Fette</span>
+                        <span class="value"><span id="total-fats">0</span> / <span id="target-fats">--</span>g</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill fats-fill" id="progress-fats"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="icon-box weight"><i class="fa-solid fa-weight-scale"></i></div>
+                    <div class="stat-info">
+                        <span class="label">Gewicht</span>
+                        <span class="value" id="latest-weight">-- kg</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Input Form -->
+            <section class="glass-card input-section">
+                <h2>Neuer Eintrag</h2>
+                <form id="macro-form">
+                    <div class="input-grid">
+                        <div class="input-group">
+                            <label for="kcal">Kcal</label>
+                            <input type="number" id="kcal" placeholder="e.g. 500">
+                        </div>
+                        <div class="input-group">
+                            <label for="protein">Protein (g)</label>
+                            <input type="number" id="protein" placeholder="e.g. 30">
+                        </div>
+                        <div class="input-group">
+                            <label for="fats">Fette (g)</label>
+                            <input type="number" id="fats" placeholder="e.g. 15">
+                        </div>
+                        <div class="input-group">
+                            <label for="weight">Gewicht (kg)</label>
+                            <input type="number" step="0.1" id="weight" placeholder="e.g. 80.5">
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn">Hinzufügen <i class="fa-solid fa-plus"></i></button>
+                </form>
+            </section>
+
+            <!-- Recent Entries -->
+            <section class="entries-section">
+                <div class="section-header">
+                    <h3>Heutige Einträge</h3>
+                    <button id="toggle-entries-btn" class="icon-toggle"><i
+                            class="fa-solid fa-chevron-down"></i></button>
+                </div>
+                <ul id="entries-list" class="entries-list">
+                    <!-- Entries will be injected here via JS -->
+                    <li class="empty-state">Noch keine Einträge heute.</li>
+                </ul>
+            </section>
+
+            <button id="clear-data-btn" class="clear-btn">Daten zurücksetzen</button>
+        </div>
+
+        <!-- KFA CALCULATOR SECTION -->
+        <div id="kfa-section" class="content-section hidden">
+            <section class="glass-card input-section">
+                <h2>KFA Rechner (Navy Methode)</h2>
+                <p class="subtitle" style="margin-bottom: 20px;">Berechne deinen Körperfettanteil präzise.</p>
+
+                <form id="kfa-form">
+                    <div class="toggle-group" style="margin-bottom: 20px;">
+                        <span class="label">Geschlecht:</span>
+                        <div class="gender-switch">
+                            <input type="radio" id="gender-male" name="gender" value="male" checked>
+                            <label for="gender-male"><i class="fa-solid fa-mars"></i> Mann</label>
+
+                            <input type="radio" id="gender-female" name="gender" value="female">
+                            <label for="gender-female"><i class="fa-solid fa-venus"></i> Frau</label>
+                        </div>
+                    </div>
+
+                    <div class="input-grid">
+                        <div class="input-group">
+                            <label for="kfa-age">Alter</label>
+                            <input type="number" id="kfa-age" placeholder="Jahre" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="kfa-height">Größe (cm)</label>
+                            <input type="number" id="kfa-height" placeholder="cm" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="kfa-weight">Gewicht (kg)</label>
+                            <input type="number" id="kfa-weight" placeholder="kg" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="kfa-neck">Nackenumfang (cm)</label>
+                            <input type="number" id="kfa-neck" placeholder="cm" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="kfa-waist">Bauchumfang (cm)</label>
+                            <input type="number" id="kfa-waist" placeholder="cm" required>
+                        </div>
+                        <div class="input-group" id="hip-group" style="display: none;">
+                            <label for="kfa-hip">Hüftumfang (cm)</label>
+                            <input type="number" id="kfa-hip" placeholder="cm">
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn">Berechnen <i class="fa-solid fa-calculator"></i></button>
+                </form>
+
+                <div id="kfa-result" class="kfa-result hidden">
+                    <h3>Dein KFA:</h3>
+                    <div class="kfa-value"><span id="kfa-value-display">--</span>%</div>
+                    <p id="kfa-category" class="kfa-category">--</p>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Calculator Popup -->
+    <div id="calculator-popup" class="calculator-popup hidden">
+        <div class="calc-header">
+            <span id="active-input-label">Eingabe</span>
+            <button id="close-calc" class="icon-btn-small"><i class="fa-solid fa-chevron-down"></i></button>
+        </div>
+        <div class="calc-grid">
+            <button class="calc-btn action-btn text-red" data-key="AC">AC</button>
+            <button class="calc-btn action-btn" data-key="DEL"><i class="fa-solid fa-delete-left"></i></button>
+            <button class="calc-btn op-btn" data-key="/">÷</button>
+            <button class="calc-btn op-btn" data-key="*">×</button>
+
+            <button class="calc-btn num-btn" data-key="7">7</button>
+            <button class="calc-btn num-btn" data-key="8">8</button>
+            <button class="calc-btn num-btn" data-key="9">9</button>
+            <button class="calc-btn op-btn" data-key="-">−</button>
+
+            <button class="calc-btn num-btn" data-key="4">4</button>
+            <button class="calc-btn num-btn" data-key="5">5</button>
+            <button class="calc-btn num-btn" data-key="6">6</button>
+            <button class="calc-btn op-btn" data-key="+">+</button>
+
+            <button class="calc-btn num-btn" data-key="1">1</button>
+            <button class="calc-btn num-btn" data-key="2">2</button>
+            <button class="calc-btn num-btn" data-key="3">3</button>
+            <button class="calc-btn submit-key" data-key="ENTER"><i class="fa-solid fa-check"></i></button>
+
+            <button class="calc-btn num-btn zero-btn" data-key="0">0</button>
+            <button class="calc-btn num-btn" data-key=".">,</button>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h2>Ziele & Einstellungen</h2>
+                <button id="close-settings" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="settings-form">
+                <div class="input-group">
+                    <label for="target-kcal-input">Tagesziel Kcal</label>
+                    <input type="number" id="target-kcal-input" placeholder="2500" required>
+                </div>
+                <div class="input-group">
+                    <label for="target-protein-input">Ziel Protein (g)</label>
+                    <input type="number" id="target-protein-input" placeholder="180" required>
+                </div>
+                <div class="input-group">
+                    <label for="target-fats-input">Ziel Fette (g)</label>
+                    <input type="number" id="target-fats-input" placeholder="80" required>
+                </div>
+                <div class="input-group">
+                    <label>Eingabemodus</label>
+                    <div class="gender-switch">
+                        <input type="radio" id="mode-standard" name="input-mode" value="standard" checked>
+                        <label for="mode-standard"><i class="fa-solid fa-keyboard"></i> Standard</label>
+
+                        <input type="radio" id="mode-calculator" name="input-mode" value="calculator">
+                        <label for="mode-calculator"><i class="fa-solid fa-calculator"></i> Rechner</label>
+                    </div>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="enable-rollover">
+                    <label for="enable-rollover">Kcal Rollover aktivieren (Ungenutzte Kcal auf morgen
+                        übertragen)</label>
+                </div>
+                <button type="submit" class="submit-btn">Speichern</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="confirmation-modal" class="modal hidden">
+        <div class="modal-content glass-card small-modal">
+            <h3>Bestätigen</h3>
+            <p id="confirmation-message">Bist du sicher?</p>
+            <div class="modal-actions">
+                <button id="confirm-yes" class="action-btn text-red">Ja, löschen</button>
+                <button id="confirm-no" class="action-btn">Abbrechen</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
